@@ -1,0 +1,57 @@
+name: Refresh the contribution skyline
+
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: profile-skyline
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'SachitBabbar07/SachitBabbar07' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test the renderer and failure handling
+        run: python3 -B -m unittest discover -s tests
+      - name: Read public data and rebuild the chart
+        run: python3 -B scripts/generate_activity.py
+      - name: Commit a changed chart and text edition
+        id: stage
+        run: |
+          git add -- assets/activity/README.md assets/activity/city*.svg
+          if git diff --cached --quiet; then
+            echo "Skyline unchanged."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh the contribution skyline"
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Push to the default branch
+        if: steps.stage.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          helper="$RUNNER_TEMP/profile-askpass"
+          cat > "$helper" <<'EOF'
+          #!/bin/sh
+          case "$1" in
+            *Username*) printf '%s\n' 'x-access-token' ;;
+            *Password*) printf '%s\n' "$GH_TOKEN" ;;
+            *) exit 1 ;;
+          esac
+          EOF
+          chmod 700 "$helper"
+          GIT_ASKPASS="$helper" git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
+
