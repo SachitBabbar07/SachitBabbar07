@@ -1,4 +1,4 @@
-name: Refresh the contribution skyline
+name: Refresh the contribution trail
 
 on:
   schedule:
@@ -8,7 +8,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: profile-skyline
+  group: profile-trail
   cancel-in-progress: false
 
 jobs:
@@ -29,14 +29,14 @@ jobs:
       - name: Commit a changed chart and text edition
         id: stage
         run: |
-          git add -- assets/activity/README.md assets/activity/city*.svg
+          git add -- assets/activity/README.md assets/activity/trail*.svg
           if git diff --cached --quiet; then
-            echo "Skyline unchanged."
+            echo "Trail unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh the contribution skyline"
+          git commit -m "Refresh the contribution trail"
           echo "changed=true" >> "$GITHUB_OUTPUT"
       - name: Push to the default branch
         if: steps.stage.outputs.changed == 'true'
@@ -54,4 +54,3 @@ jobs:
           EOF
           chmod 700 "$helper"
           GIT_ASKPASS="$helper" git push origin "HEAD:refs/heads/$GITHUB_REF_NAME"
-

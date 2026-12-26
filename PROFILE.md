@@ -1,15 +1,13 @@
 # Sachit Babbar
 
-**AI & ML Engineer** · Punjab, India · [GitHub](https://github.com/SachitBabbar07)
+**AI/ML Engineer & Software Developer** · Punjab, India · [GitHub](https://github.com/SachitBabbar07)
 
-I build tools for AI developers and explore how agents work together.
+I build tools that show where an AI agent went wrong. I study computer science at Lovely Professional University in Punjab. My focus is machine learning and AI agents.
 
 ## About me
 
 - B.Tech in Computer Science and Engineering, specializing in Artificial Intelligence and Machine Learning
 - Lovely Professional University, India
-- Exploring generative AI, agentic AI and machine learning
-- Building intelligent applications and developer tools
 - First place with my team at the GeekVerse Hackathon, Lovely Professional University × GeeksforGeeks, April 2026
 
 ## Tech stack
@@ -23,9 +21,9 @@ I build tools for AI developers and explore how agents work together.
 ## Featured projects
 
 - [AgentTrace](https://github.com/SachitBabbar07/AgentTrace) · Trace and evaluate AI agents. [Demo](https://agenttrace-dj33.onrender.com/)
-- [SkyLens](https://github.com/SachitBabbar07/skylens-indian-airfare-intelligence) · Estimate airfares across India. [Demo](https://skylens-indian-airfare.onrender.com/)
+- [SkyLens](https://github.com/SachitBabbar07/skylens-indian-airfare-intelligence) · Compare airfare estimates across India.
 - [Lumina](https://github.com/SachitBabbar07/Lumina) · Turn a topic into an interactive concept map.
 - [EmoLens](https://github.com/SachitBabbar07/EmoLens) · Explore possible emotions through physical sensations. [Demo](https://emo-lens-navy.vercel.app/)
 
-[GitHub activity and daily counts](./assets/activity/README.md)
+[Contribution trail, weekly totals and daily counts](./assets/activity/README.md)
 

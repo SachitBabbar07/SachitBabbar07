@@ -1,3 +1,10 @@
+The mountain mark, AgentTrace, SkyLens, paper crane and lake prints come from Sachit Babbar’s portfolio.
+https://github.com/SachitBabbar07/portfolio
+
+The two suspension bridge views, Lumina and EmoLens were illustrated for this profile with OpenAI image generation. The red-jacketed traveller is fictional.
+The illustrations use Newsreader, DM Sans and IBM Plex Mono from the portfolio. These fonts are rendered into the artwork.
+GitHub supplies the public contribution calendar. The graph shows weekly totals in seven-day intervals.
+
 The technology marks identify tools used in the linked projects. Trademarks belong to their respective owners.
 
 Devicon · https://github.com/devicons/devicon/tree/32fe1d3b3f36ad11f90ab94f7db59738139c2bf6

@@ -1,4 +1,4 @@
-"""Offline contract checks for the public calendar and skyline renderer."""
+"""Offline contract checks for the public calendar and trail renderer."""
 from datetime import date, timedelta
 from io import BytesIO
 from pathlib import Path
@@ -25,7 +25,7 @@ def year_page(year,counts):
     return "".join(lines)
 
 
-class SkylineTests(unittest.TestCase):
+class TrailTests(unittest.TestCase):
     def setUp(self):
         self.today = date(2026,2,5)
         self.data = {date(2025,12,31):1, date(2026,1,1):2,
@@ -44,8 +44,21 @@ class SkylineTests(unittest.TestCase):
             for moving in [True,False]:
                 xml = app.render(days,moving,mobile)
                 ElementTree.fromstring(xml)
-                self.assertEqual(xml.count("<title>"),5)
+                self.assertEqual(xml.count("<title>"),21)
                 self.assertEqual("@keyframes" in xml,moving)
+
+    def test_weekly_totals_and_inactive_weeks(self):
+        days = app.window(self.today,self.loader)
+        series = app.weeks(days)
+        self.assertEqual(len(series),20)
+        self.assertEqual(series[0][0],days[0][0])
+        self.assertEqual(series[-1][1],self.today)
+        self.assertTrue(all((end-start).days == 6 for start,end,n in series))
+        self.assertEqual(sum(n for start,end,n in series),10)
+        self.assertEqual(series[0][-1],0)
+        self.assertEqual(series[-1][-1],1)
+        self.assertNotIn("animation:",app.render(days,False))
+        self.assertIn("prefers-reduced-motion",app.render(days,True))
 
     def test_empty_calendar(self):
         days = app.window(self.today,lambda y:year_page(y,{}))
@@ -90,7 +103,7 @@ class SkylineTests(unittest.TestCase):
         self.data[self.today]+=10
         replace = app.os.replace
         def fail(src,dst):
-            if dst.name=="city.svg":
+            if dst.name=="trail.svg":
                 raise OSError("simulated failure")
             replace(src,dst)
         with patch.object(app.os,"replace",side_effect=fail),self.assertRaises(OSError):
@@ -111,4 +124,3 @@ class SkylineTests(unittest.TestCase):
 
 if __name__=="__main__":
     unittest.main()
-

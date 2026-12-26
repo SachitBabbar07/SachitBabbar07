@@ -1,10 +1,37 @@
-# GitHub activity
+# Contribution trail
 
 **9 Aug – 26 Dec 2026** · 161 contributions · 24 active days · 5-day longest streak
 
-The skyline shows 20 weeks ending on the latest active date in the past year. Read weeks left to right and days from back to front. Each raised tower is one active day. Height grows on a logarithmic scale and cyan marks the busiest day or days. The streak counts consecutive active dates inside this window.
+Each point covers seven days. Read from left to right, ending on the last active date. Height shows the number of contributions on a linear scale. Open circles mark weeks with zero contributions. The streak counts consecutive active dates inside this window.
+
+## Weekly totals
+
+| From | Through | Contributions |
+| --- | --- | ---: |
+| 2026-08-09 | 2026-08-15 | 0 |
+| 2026-08-16 | 2026-08-22 | 0 |
+| 2026-08-23 | 2026-08-29 | 31 |
+| 2026-08-30 | 2026-09-05 | 3 |
+| 2026-09-06 | 2026-09-12 | 58 |
+| 2026-09-13 | 2026-09-19 | 0 |
+| 2026-09-20 | 2026-09-26 | 0 |
+| 2026-09-27 | 2026-10-03 | 0 |
+| 2026-10-04 | 2026-10-10 | 0 |
+| 2026-10-11 | 2026-10-17 | 0 |
+| 2026-10-18 | 2026-10-24 | 0 |
+| 2026-10-25 | 2026-10-31 | 0 |
+| 2026-11-01 | 2026-11-07 | 0 |
+| 2026-11-08 | 2026-11-14 | 0 |
+| 2026-11-15 | 2026-11-21 | 23 |
+| 2026-11-22 | 2026-11-28 | 4 |
+| 2026-11-29 | 2026-12-05 | 6 |
+| 2026-12-06 | 2026-12-12 | 12 |
+| 2026-12-13 | 2026-12-19 | 4 |
+| 2026-12-20 | 2026-12-26 | 20 |
 
 ## Daily counts
+
+Days without contributions are omitted.
 
 - 2026-08-25 · 31
 - 2026-08-31 · 1
